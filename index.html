@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicare Benefits Card</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            background-color: #ffffff;
+            color: #000;
+        }
+
+        .container {
+            max-width: 850px;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .warning {
+            color: #FF0000;
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            margin-top: 10px;
+        }
+
+        .warning span {
+            font-weight: normal;
+        }
+
+        .headline {
+            font-size: 32px;
+            font-weight: 900;
+            line-height: 1.35;
+            margin-bottom: 25px;
+        }
+
+        .green-text {
+            color: #14801e;
+        }
+
+        .underline {
+            text-decoration: underline;
+            text-decoration-thickness: 3px;
+            text-underline-offset: 2px;
+        }
+
+        .logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .logos img {
+            height: 30px;
+            object-fit: contain;
+        }
+
+        .card-container {
+            margin: 0 auto 20px auto;
+            max-width: 380px;
+            padding: 0 15px;
+        }
+
+        .card-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .congrats {
+            color: #14801e;
+            font-weight: bold;
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .benefits-away {
+            color: #5bb262;
+            font-size: 21px;
+            margin-bottom: 30px;
+        }
+
+        .description {
+            font-size: 26px;
+            margin-bottom: 25px;
+            line-height: 1.4;
+        }
+
+        .call-to-action {
+            font-size: 26px;
+            margin-bottom: 40px;
+            line-height: 1.4;
+        }
+
+        .claim-btn {
+            background-color: #3ca142;
+            color: white;
+            font-size: 30px;
+            padding: 16px 45px;
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            width: fit-content;
+            margin: 0 auto;
+        }
+
+        .claim-btn:hover {
+            background-color: #348a39;
+        }
+
+        .phone-icon {
+            margin-right: 12px;
+            font-size: 30px;
+        }
+
+        .timer-section {
+            margin-top: 30px;
+            font-size: 16px;
+            line-height: 1.4;
+        }
+
+        .timer {
+            color: #FF0000;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .agent-text {
+            font-size: 16px;
+            color: #000;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="warning">
+            Warning: <span>Enrollment closes on Sunday, 2/22/2026 at midnight.</span>
+        </div>
+
+        <div class="headline">
+            2026 Medicare Benefits Card provides <span class="green-text underline">$1,200</span><br>
+            <span class="green-text underline">Grocery Plus+ Card</span> to spend on Groceries,<br>
+            Prescriptions, and Other Essentials.
+        </div>
+
+        <div class="logos">
+            <img src="image1.png" alt="Walmart, CVS, Target logos">
+        </div>
+
+        <div class="card-container">
+            <!-- Ensure you have the extracted card image saved as 'image.png' in the same folder -->
+            <img src="image.png" alt="Grocery Plus+ Card">
+        </div>
+
+        <div class="congrats">Congratulations!</div>
+        <div class="benefits-away">Your benefits are 1 step away!</div>
+
+        <div class="description">
+            Use the benefit for groceries, bills, medical expenses, OTC<br>
+            products, & more.
+        </div>
+
+        <div class="call-to-action">
+            To claim your $1,200 Grocery Plus+ Card tap the button<br>
+            below to speak with a licensed agent. It takes 2 minutes.
+        </div>
+
+        <a href="tel:+18000000000" class="claim-btn">
+            <span class="phone-icon">📞</span> Claim $1,200 now
+        </a>
+
+        <div class="timer-section">
+            <div class="timer" id="countdown">01:44</div>
+            <div>left to claim!</div>
+            <div class="agent-text">Agent Available, call NOW</div>
+        </div>
+    </div>
+
+    <script>
+        // Set the timer to 1 minute and 44 seconds
+        let timeLeft = 104;
+        const timerElement = document.getElementById('countdown');
+
+        const countdown = setInterval(() => {
+            if (timeLeft <= 0) {
+                clearInterval(countdown);
+                timerElement.innerHTML = "00:00";
+            } else {
+                let minutes = Math.floor(timeLeft / 60);
+                let seconds = timeLeft % 60;
+                timerElement.innerHTML = `0${minutes}:${seconds < 10 ? '0' + seconds : seconds}`;
+            }
+            timeLeft -= 1;
+        }, 1000);
+    </script>
+</body>
+
+</html>
